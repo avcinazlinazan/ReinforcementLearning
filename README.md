@@ -7,21 +7,6 @@ This project demonstrates measurable improvement over baseline RAG, validated wi
 
 ---
 
-# 📌 Table of Contents
-- [Overview](#overview)
-- [Architecture](#architecture)
-- [Flowchart Diagram](#flowchart-diagram)
-- [Key Features](#key-features)
-- [Models Used](#models-used)
-- [Technical Approach](#technical-approach)
-- [Evaluation Metrics](#evaluation-metrics)
-- [Results](#results)
-- [Reinforcement Learning Design](#reinforcement-learning-design)
-- [Future Work](#future-work)
-- [Repository Structure](#repository-structure)
-
----
-
 # 🔍 Overview
 
 Traditional RAG systems often:
@@ -38,44 +23,6 @@ The RL agent uses **cosine similarity between embedding vectors** as a reward si
 
 ---
 
-# 🏛 Architecture
-
-Below is the system architecture of the RL-enhanced RAG pipeline:
-
-               ┌────────────────────────────────┐
-               │            USER QUERY           │
-               └────────────────────────────────┘
-                               │
-                               ▼
-   ┌────────────────────────────────────────────────────────┐
-   │           RL AGENT (Query & Retrieval Policy)          │
-   │ Actions: rewrite_query / select_chunk / regenerate / stop │
-   └────────────────────────────────────────────────────────┘
-                               │
-                     rewritten or original query
-                               │
-                               ▼
-         ┌───────────────────────────────────────────┐
-         │           EMBEDDING MODEL (bge-m3)         │
-         └───────────────────────────────────────────┘
-                               │
-                               ▼
-         ┌───────────────────────────────────────────┐
-         │       VECTOR SEARCH (Cosine Similarity)    │
-         └───────────────────────────────────────────┘
-                               │
-                               ▼
-         ┌───────────────────────────────────────────┐
-         │         RETRIEVED RELEVANT CHUNKS         │
-         └───────────────────────────────────────────┘
-                               │
-                               ▼
-         ┌───────────────────────────────────────────┐
-         │          GENERATION MODEL (Qwen / Gemma)    │
-         └───────────────────────────────────────────┘
-                               │
-                               ▼
-             final answer produced by LLM + RL policy
 
 ### Baseline vs RL Comparison
 
